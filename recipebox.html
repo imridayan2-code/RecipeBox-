@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>RecipeBox</title>
+<meta name="claude:search" content="RecipeBox היא אפליקציית מתכונים בעברית לשמירת קישורי סרטוני מתכונים מטיקטוק, אינסטגרם, פייסבוק ויוטיוב בתיקיות. עיצוב כהה ומינימליסטי עם מועדפים, חיפוש, מצרכים והוראות הכנה.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RecipeBox">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="dark">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--c1:#16161a;--c2:#222228;--tx:#f5f5f7;--mu:#8e8e96;--ac:#ff9f0a;--rd:#ff453a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"SF Pro Text","Segoe UI",Arial,sans-serif;min-height:100vh}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 110px;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:32px;margin:8px 0 14px;font-weight:700;letter-spacing:-.5px}
+h2{font-size:15px;color:var(--mu);margin:18px 4px 8px;font-weight:600}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.top h1{margin:0;flex:1;font-size:26px}
+.ib{background:var(--c2);border:0;color:var(--tx);width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer}
+input,textarea,select{width:100%;background:var(--c2);border:1px solid transparent;color:var(--tx);border-radius:14px;padding:13px 14px;font-size:16px;font-family:inherit;margin-bottom:10px;outline:0;transition:border .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--ac)}
+textarea{min-height:96px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fc{background:var(--c1);border-radius:22px;padding:18px 16px;cursor:pointer;transition:transform .15s,background .2s;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+.fc:active{transform:scale(.96);background:var(--c2)}
+.fc .ic{font-size:34px}.fc b{font-size:16px;display:block}.fc small{color:var(--mu);font-size:13px}
+.row{display:flex;gap:12px;align-items:center;background:var(--c1);border-radius:18px;padding:10px;margin-bottom:10px;cursor:pointer;transition:transform .15s}
+.row:active{transform:scale(.98)}
+.th{width:64px;height:64px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(135deg,#2a2a31,#17171b)}
+.row .t{flex:1;min-width:0}.row b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{color:var(--mu)}
+.st{background:none;border:0;font-size:22px;cursor:pointer;color:var(--mu)}.st.on{color:var(--ac)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:600;cursor:pointer;background:var(--ac);color:#000;text-align:center;text-decoration:none;margin-bottom:10px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.g{background:var(--c2);color:var(--tx)}.btn.r{background:#3a1512;color:var(--rd)}
+.fab{position:fixed;inset-inline:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0 auto;width:min(488px,calc(100% - 32px));box-shadow:0 8px 30px #000a;z-index:5}
+#sh{position:fixed;inset:0;z-index:20;visibility:hidden}
+#sh.on{visibility:visible}
+.bk{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .25s}
+#sh.on .bk{opacity:1}
+.pn{position:absolute;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:var(--c1);border-radius:26px 26px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow:auto}
+#sh.on .pn{transform:none}
+.pn h3{margin:0 0 14px;font-size:19px}
+.ems{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;padding-bottom:4px}
+.ems span{font-size:26px;background:var(--c2);border-radius:12px;padding:6px 9px;cursor:pointer;flex:none}
+.bd{display:inline-block;background:var(--c2);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--mu);margin-bottom:10px}
+.emp{text-align:center;color:var(--mu);padding:40px 10px;line-height:1.7}
+label{display:block;color:var(--mu);font-size:13px;margin:6px 4px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sh"></div>
+<script>
+const $=s=>document.querySelector(s);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='recipebox_v1';
+const starter=[['בשר','🥩'],['עוף','🍗'],['פסטות','🍝'],['קינוחים','🍰'],['חלבי','🧀'],['סלטים','🥗'],['ארוחות בוקר','🍳'],['מתכונים שאני רוצה לנסות','🔖']];
+let S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.folders)S={folders:starter.map((f,i)=>({id:'f'+(i+1),name:f[0],icon:f[1]})),recipes:[]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let V={t:'home'};
+const EMO=['🥩','🍗','🍝','🍰','🧀','🥗','🍳','🔖','🍕','🍔','🌮','🍣','🥘','🍲','🥐','🍪','🍎','🥑','🌶️','🍫','🥞','🍜','🧁','🐟'];
+function srcOf(u){let h='';try{h=new URL(u).hostname}catch(e){return{n:'קישור',i:'🔗'}}
+ if(/tiktok/.test(h))return{n:'TikTok',i:'🎵'};
+ if(/instagram/.test(h))return{n:'Instagram',i:'📸'};
+ if(/facebook|fb\./.test(h))return{n:'Facebook',i:'👥'};
+ if(/youtu/.test(h))return{n:'YouTube',i:'▶️'};
+ return{n:h.replace('www.',''),i:'🔗'}}
+const cnt=id=>S.recipes.filter(r=>r.f===id).length;
+const fld=id=>S.folders.find(f=>f.id===id);
+const go=v=>{V=v;render();scrollTo(0,0)};
+
+function rowH(r){const s=srcOf(r.u);return `<div class="row" onclick="go({t:'rec',id:'${r.id}'})"><div class="th">${s.i}</div><div class="t"><b>${E(r.title)}</b><small>${s.n}${fld(r.f)?' · '+E(fld(r.f).name):''}</small></div><button class="st ${r.fav?'on':''}" onclick="event.stopPropagation();fav('${r.id}')">${r.fav?'★':'☆'}</button></div>`}
+function fav(id){const r=S.recipes.find(x=>x.id===id);r.fav=!r.fav;save();render(true)}
+
+function render(keep){
+ const A=$('#app');let h='';
+ if(V.t==='home'){
+  h=`<h1>RecipeBox</h1><input id="q" placeholder="🔍 חיפוש מתכון לפי שם" oninput="srch(this.value)"><div id="res"></div>
+  <div id="hm"><div class="grid"><div class="fc" onclick="go({t:'fold',id:'fav'})"><span class="ic">⭐</span><div><b>מועדפים</b><small>${S.recipes.filter(r=>r.fav).length} מתכונים</small></div></div>
+  ${S.folders.map(f=>`<div class="fc" onclick="go({t:'fold',id:'${f.id}'})"><span class="ic">${E(f.icon)}</span><div><b>${E(f.name)}</b><small>${cnt(f.id)} מתכונים</small></div></div>`).join('')}</div>
+  <h2></h2><button class="btn g" onclick="fform()">＋ תיקייה חדשה</button></div>
+  <button class="btn fab" onclick="paste()">＋ הוסף מתכון מהלוח</button>`;
+ }else if(V.t==='fold'){
+  const isF=V.id==='fav',f=fld(V.id);
+  const list=isF?S.recipes.filter(r=>r.fav):S.recipes.filter(r=>r.f===V.id);
+  h=`<div class="top"><button class="ib" onclick="go({t:'home'})">›</button><h1>${isF?'⭐ מועדפים':E(f.icon)+' '+E(f.name)}</h1>${isF?'':`<button class="ib" onclick="fform('${f.id}')">⋯</button>`}</div>
+  ${list.length?list.sort((a,b)=>b.ts-a.ts).map(rowH).join(''):'<div class="emp">אין כאן מתכונים עדיין.<br>שתף סרטון, ואז לחץ על "הוסף מתכון".</div>'}
+  <button class="btn fab" onclick="paste()">＋ הוסף מתכון מהלוח</button>`;
+ }else if(V.t==='rec'){
+  const r=S.recipes.find(x=>x.id===V.id);if(!r){return go({t:'home'})}
+  const s=srcOf(r.u);
+  h=`<div class="top"><button class="ib" onclick="go({t:'fold',id:'${r.f}'})">›</button><h1>מתכון</h1><button class="ib" style="color:var(--ac)" onclick="fav('${r.id}')">${r.fav?'★':'☆'}</button></div>
+  <span class="bd">${s.i} ${E(s.n)}</span>
+  <input value="${E(r.title)}" oninput="upd('${r.id}','title',this.value)" placeholder="שם המתכון">
+  <a class="btn" href="${E(r.u)}" target="_blank" rel="noopener">▶ פתח את הסרטון המקורי</a>
+  <label>תיקייה</label><select onchange="upd('${r.id}','f',this.value)">${S.folders.map(f=>`<option value="${f.id}" ${f.id===r.f?'selected':''}>${E(f.icon)} ${E(f.name)}</option>`).join('')}</select>
+  <label>מצרכים</label><textarea oninput="upd('${r.id}','ing',this.value)" placeholder="מצרך בכל שורה">${E(r.ing)}</textarea>
+  <label>הוראות הכנה</label><textarea oninput="upd('${r.id}','steps',this.value)" placeholder="שלבי ההכנה">${E(r.steps)}</textarea>
+  <label>הערות</label><textarea oninput="upd('${r.id}','notes',this.value)" placeholder="הערות אישיות">${E(r.notes)}</textarea>
+  <button class="btn r" id="dl" onclick="delR('${r.id}')">מחק מתכון</button>`;
+ }
+ A.innerHTML=h;
+ if(V.t==='home')srch($('#q').value);
+}
+function upd(id,k,v){const r=S.recipes.find(x=>x.id===id);r[k]=v;save()}
+function srch(v){const R=$('#res'),H=$('#hm');if(!R)return;v=v.trim().toLowerCase();
+ if(!v){R.innerHTML='';H.style.display='';return}
+ H.style.display='none';const l=S.recipes.filter(r=>r.title.toLowerCase().includes(v));
+ R.innerHTML=l.length?l.map(rowH).join(''):'<div class="emp">לא נמצאו מתכונים</div>'}
+function delR(id){const b=$('#dl');if(b.dataset.s){S.recipes=S.recipes.filter(r=>r.id!==id);save();return go({t:'home'})}
+ b.dataset.s=1;b.textContent='לחץ שוב לאישור המחיקה';setTimeout(()=>{if(b){b.dataset.s='';b.textContent='מחק מתכון'}},3500)}
+
+function sheet(h){$('#sh').innerHTML='<div class="bk" onclick="cl()"></div><div class="pn">'+h+'</div>';requestAnimationFrame(()=>requestAnimationFrame(()=>$('#sh').classList.add('on')))}
+const cl=()=>$('#sh').classList.remove('on');
+
+async function paste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}openAdd(t)}
+function openAdd(t){
+ const u=((t||'').match(/https?:\/\/[^\s]+/)||[''])[0];
+ const df=(V.t==='fold'&&V.id!=='fav')?V.id:'f8';
+ sheet(`<h3>הוספת מתכון</h3>
+ <input id="au" value="${E(u)}" placeholder="הדבק כאן קישור לסרטון" inputmode="url" dir="ltr">
+ <button class="btn g" onclick="pb()">📋 הדבק קישור מהלוח</button>
+ <input id="at" placeholder="שם המתכון (אפשר להשאיר ריק)">
+ <select id="af">${S.folders.map(f=>`<option value="${f.id}" ${f.id===df?'selected':''}>${E(f.icon)} ${E(f.name)}</option>`).join('')}</select>
+ <button class="btn" onclick="addR()">שמור</button>`)}
+function addR(){const u=($('#au').value.match(/https?:\/\/[^\s]+/)||[''])[0];
+ if(!u){$('#au').style.borderColor='var(--rd)';return}
+ const s=srcOf(u);let t=$('#at').value.trim();
+ if(!t)t=s.n+' · '+new Date().toLocaleDateString('he-IL');
+ S.recipes.push({id:uid(),f:$('#af').value,u,title:t,fav:false,notes:'',ing:'',steps:'',ts:Date.now()});
+ save();cl();render()}
+
+function fform(id){const f=id?fld(id):null;
+ sheet(`<h3>${f?'עריכת תיקייה':'תיקייה חדשה'}</h3>
+ <div class="ems">${EMO.map(e=>`<span onclick="$('#fi').value='${e}'">${e}</span>`).join('')}</div>
+ <input id="fi" value="${f?E(f.icon):'📁'}" placeholder="אייקון (אימוג׳י)" maxlength="4">
+ <input id="fn" value="${f?E(f.name):''}" placeholder="שם התיקייה">
+ <button class="btn" onclick="sf('${id||''}')">שמור</button>
+ ${f?`<button class="btn r" id="df" onclick="df('${id}')">מחק תיקייה</button>`:''}`)}
+function sf(id){const n=$('#fn').value.trim(),i=$('#fi').value.trim()||'📁';if(!n){$('#fn').style.borderColor='var(--rd)';return}
+ if(id){const f=fld(id);f.name=n;f.icon=i}else S.folders.push({id:uid(),name:n,icon:i});
+ save();cl();render()}
+function df(id){const b=$('#df');if(!b.dataset.s){b.dataset.s=1;b.textContent=`יימחקו גם ${cnt(id)} מתכונים. לחץ שוב לאישור`;return}
+ S.recipes=S.recipes.filter(r=>r.f!==id);S.folders=S.folders.filter(f=>f.id!==id);save();cl();go({t:'home'})}
+async function pb(){try{const t=await navigator.clipboard.readText();const u=(t.match(/https?:\/\/[^\s]+/)||[''])[0];if(u)$('#au').value=u}catch(e){}}
+let lastU='';
+async function auto(){if(document.visibilityState!=='visible'||$('#sh').classList.contains('on'))return;let t='';try{t=await navigator.clipboard.readText()}catch(e){return}
+ const u=(t.match(/https?:\/\/[^\s]+/)||[''])[0];
+ if(u&&u!==lastU&&!S.recipes.some(r=>r.u===u)){lastU=u;openAdd(t)}}
+addEventListener('visibilitychange',auto);addEventListener('focus',auto);
+render();
+try{const P=new URLSearchParams(location.search),pu=P.get('u');if(pu){history.replaceState(null,'',location.pathname);lastU=pu;openAdd(pu)}else auto()}catch(e){auto()}
+</script>
+</body>
+</html>
