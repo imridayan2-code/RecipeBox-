@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>RecipeBox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RecipeBox">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0b0d">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--c1:#141417;--c2:#1d1d22;--ln:#ffffff12;--tx:#f3f3f5;--mu:#8b8b95;--ac:#cdb48a;--rd:#e5604f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Heebo,-apple-system,"SF Pro Text",Arial,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+#app{max-width:520px;margin:0 auto;padding:18px 18px 130px;--sx:-26px}
+#app.an{animation:sl .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes sl{from{opacity:0;transform:translateX(var(--sx))}to{opacity:1;transform:none}}
+.i{display:block;flex:none}
+h1{font-size:34px;margin:6px 0 2px;font-weight:700;letter-spacing:-.8px}
+.sub{color:var(--mu);font-size:14px;margin:0 2px 18px}
+h2{font-size:13px;color:var(--mu);margin:20px 4px 8px;font-weight:500}
+.top{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+.top h1{margin:0;flex:1;font-size:24px;display:flex;align-items:center;gap:10px;min-width:0}
+.top h1 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top h1 .i{color:var(--ac)}
+.ib{background:var(--c1);border:1px solid var(--ln);color:var(--tx);width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .15s,background .2s}
+.ib:active{transform:scale(.9);background:var(--c2)}
+.sb{position:relative;margin-bottom:18px}
+.sb .i{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none}
+.sb input{padding-inline-start:46px;margin:0;border-radius:16px;background:var(--c1);border:1px solid var(--ln)}
+input,textarea,select{width:100%;background:var(--c1);border:1px solid var(--ln);color:var(--tx);border-radius:14px;padding:14px 15px;font-size:16px;font-family:inherit;margin-bottom:10px;outline:0;transition:border .2s,background .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--ac);background:var(--c2)}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fc{background:linear-gradient(160deg,#1a1a1f,#121215);border:1px solid var(--ln);border-radius:22px;padding:16px;cursor:pointer;transition:transform .18s,border-color .2s;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
+.fc:active{transform:scale(.96);border-color:#ffffff2a}
+.fc .ic{width:42px;height:42px;border-radius:13px;background:#cdb48a1a;color:var(--ac);display:flex;align-items:center;justify-content:center}
+.fc b{font-size:15px;font-weight:600;display:block;line-height:1.25;margin-bottom:2px}
+.fc small{color:var(--mu);font-size:12.5px}
+.row{display:flex;gap:13px;align-items:center;background:var(--c1);border:1px solid var(--ln);border-radius:18px;padding:11px;margin-bottom:10px;cursor:pointer;transition:transform .15s}
+.row:active{transform:scale(.98)}
+.th{width:58px;height:58px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#25252b,#16161a);color:var(--ac)}
+.row .t{flex:1;min-width:0}
+.row b{display:block;font-size:15.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px}
+.row small{color:var(--mu);font-size:12.5px}
+.st{background:none;border:0;cursor:pointer;color:var(--mu);padding:8px;transition:transform .2s,color .2s}
+.st.on{color:var(--ac)}.st.on svg{fill:var(--ac)}
+.st:active{transform:scale(1.25)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;background:var(--ac);color:#17140d;text-decoration:none;margin-bottom:10px;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97);opacity:.9}
+.btn.g{background:var(--c2);color:var(--tx);border:1px solid var(--ln)}
+.btn.r{background:#e5604f1a;color:var(--rd)}
+.bar{position:fixed;inset-inline:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0 auto;width:fit-content;z-index:5;display:flex;align-items:center;gap:8px;padding:14px 24px;border-radius:30px;border:1px solid #ffffff1f;background:#26262cb8;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);color:var(--tx);font-family:inherit;font-size:15.5px;font-weight:600;cursor:pointer;box-shadow:0 10px 34px #000c;transition:transform .15s}
+.bar:active{transform:scale(.95)}.bar .i{color:var(--ac)}
+#sh{position:fixed;inset:0;z-index:20;visibility:hidden}
+#sh.on{visibility:visible}
+.bk{position:absolute;inset:0;background:#000b;opacity:0;transition:opacity .28s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#sh.on .bk{opacity:1}
+.pn{position:absolute;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:#17171b;border:1px solid var(--ln);border-bottom:0;border-radius:28px 28px 0 0;padding:14px 18px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow:auto}
+#sh.on .pn{transform:none}
+.pn:before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:#ffffff2e;margin:0 auto 16px}
+.pn h3{margin:0 0 14px;font-size:20px;font-weight:700}
+.ems{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-bottom:12px}
+.ems span{aspect-ratio:1;border-radius:12px;background:var(--c1);border:1px solid var(--ln);color:var(--mu);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
+.ems span.on{background:#cdb48a22;border-color:var(--ac);color:var(--ac)}
+.bd{display:inline-flex;align-items:center;gap:6px;background:var(--c1);border:1px solid var(--ln);border-radius:20px;padding:5px 13px;font-size:13px;color:var(--mu);margin-bottom:12px}
+.bd .i{color:var(--ac)}
+.emp{text-align:center;color:var(--mu);padding:46px 10px;line-height:1.8;font-size:15px}
+label{display:block;color:var(--mu);font-size:13px;margin:8px 4px 6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sh"></div>
+<script>
+const $=s=>document.querySelector(s);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='recipebox_v1';
+const starter=[['בשר','🥩'],['עוף','🍗'],['פסטות','🍝'],['קינוחים','🍰'],['חלבי','🧀'],['סלטים','🥗'],['ארוחות בוקר','🍳'],['מתכונים שאני רוצה לנסות','🔖']];
+let S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.folders)S={folders:starter.map((f,i)=>({id:'f'+(i+1),name:f[0],icon:f[1]})),recipes:[]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let V={t:'home'};
+/* icons */
+const P={meat:'M5 12c0-4 4-7 9-6 4 1 6 4 5 8-1 3-5 5-9 4-3-1-5-3-5-6zM9 11.5a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 0 0-3.2 0',chicken:'M14 4a5 5 0 0 1 4 7l-4 3-5-5zM9 14l-4 4M5 15l2 2',pasta:'M4 13h16a8 8 0 0 1-16 0zM8 13c0-3 2-5 4-5s4 2 4 5M12 4v4',cake:'M4 20h16v-6H4zM6 14c0-3 3-4 6-4s6 1 6 4M12 6v4M12 3.5v1',cheese:'M3 17l18-3V9L3 6zM8 11.5h.01M15 11h.01',salad:'M4 12h16a8 7 0 0 1-16 0zM8 12c0-4 3-6 5-7 0 3-1 5-3 7M14 12c0-2 1-4 3-5',egg:'M12 4c4 0 7 3 7 7s-3 9-7 9-7-5-7-9 3-7 7-7zM12 10.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5',bookmark:'M7 4h10v16l-5-4-5 4z',pizza:'M4 7c5-3 11-3 16 0l-8 13zM10 10h.01M14 11h.01',burger:'M4 10a8 5 0 0 1 16 0zM4 14h16M5 18h14a1 1 0 0 1-1 2H6a1 1 0 0 1-1-2z',fish:'M3 12c4-6 12-6 15 0-3 6-11 6-15 0zM18 12l4-4v8zM8 11.5h.01',soup:'M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM9 4c1 1-1 2 0 3M13 4c1 1-1 2 0 3',cookie:'M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM9 10h.01M14 14h.01M9 15h.01',apple:'M12 8c-5-3-8 1-7 6s4 7 7 6c3 1 6-1 7-6s-2-9-7-6zM12 8c0-2 1-3 3-4',chili:'M7 8c6-2 11 2 10 10-1-2-3-3-5-3M7 8L4 5',folder:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.5-4.5',plus:'M12 5v14M5 12h14',chev:'M9 6l6 6-6 6',more:'M5 12h.01M12 12h.01M19 12h.01',play:'M8 5l11 7-11 7z',music:'M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM19 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z',cam:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01',fb:'M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',clip:'M9 4h6v3H9zM7 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1'};
+const MAP={'🥩':'meat','🍗':'chicken','🍝':'pasta','🍜':'pasta','🍰':'cake','🧁':'cake','🧀':'cheese','🥗':'salad','🍳':'egg','🥞':'egg','🔖':'bookmark','🍕':'pizza','🌮':'pizza','🍔':'burger','🐟':'fish','🍣':'fish','🍲':'soup','🥘':'soup','🍪':'cookie','🥐':'cookie','🍫':'cookie','🍎':'apple','🥑':'apple','🌶️':'chili','📁':'folder'};
+const ico=(k,s=24,sw=1.6)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="${P[k]||P[MAP[k]]||P.folder}"/></svg>`;
+const PICK=['🥩','🍗','🍝','🍰','🧀','🥗','🍳','🔖','🍕','🍔','🐟','🍲','🍪','🍎','🌶️','📁'];
+function srcOf(u){let h='';try{h=new URL(u).hostname}catch(e){return{n:'קישור',i:'link'}}
+ if(/tiktok/.test(h))return{n:'TikTok',i:'music'};
+ if(/instagram/.test(h))return{n:'Instagram',i:'cam'};
+ if(/facebook|fb\./.test(h))return{n:'Facebook',i:'fb'};
+ if(/youtu/.test(h))return{n:'YouTube',i:'play'};
+ return{n:h.replace('www.',''),i:'link'}}
+const cnt=id=>S.recipes.filter(r=>r.f===id).length;
+const fld=id=>S.folders.find(f=>f.id===id);
+const go=(v,back)=>{V=v;$('#app').style.setProperty('--sx',back?'26px':'-26px');render();scrollTo(0,0)};
+
+function rowH(r){const s=srcOf(r.u);return `<div class="row" onclick="go({t:'rec',id:'${r.id}'})"><div class="th">${ico(s.i,24)}</div><div class="t"><b>${E(r.title)}</b><small>${E(s.n)}${fld(r.f)?' · '+E(fld(r.f).name):''}</small></div><button class="st ${r.fav?'on':''}" onclick="event.stopPropagation();fav('${r.id}')">${ico('star',22)}</button></div>`}
+function fav(id){const r=S.recipes.find(x=>x.id===id);r.fav=!r.fav;save();render(true)}
+const back=t=>`<button class="ib" onclick="${t}">${ico('chev',20,2)}</button>`;
+
+function render(keep){
+ const A=$('#app');let h='';
+ if(V.t==='home'){
+  h=`<h1>RecipeBox</h1><p class="sub">${S.recipes.length} מתכונים שמורים</p>
+  <div class="sb">${ico('search',20)}<input id="q" placeholder="חיפוש מתכונים" oninput="srch(this.value)"></div><div id="res"></div>
+  <div id="hm"><div class="grid"><div class="fc" onclick="go({t:'fold',id:'fav'})"><span class="ic">${ico('star',22)}</span><div><b>מועדפים</b><small>${S.recipes.filter(r=>r.fav).length} מתכונים</small></div></div>
+  ${S.folders.map(f=>`<div class="fc" onclick="go({t:'fold',id:'${f.id}'})"><span class="ic">${ico(f.icon,22)}</span><div><b>${E(f.name)}</b><small>${cnt(f.id)} מתכונים</small></div></div>`).join('')}</div>
+  <h2></h2><button class="btn g" onclick="fform()">${ico('plus',18,2)} תיקייה חדשה</button></div>
+  <button class="bar" onclick="paste()">${ico('plus',20,2)} הוסף מתכון</button>`;
+ }else if(V.t==='fold'){
+  const isF=V.id==='fav',f=fld(V.id);
+  const list=isF?S.recipes.filter(r=>r.fav):S.recipes.filter(r=>r.f===V.id);
+  h=`<div class="top">${back("go({t:'home'},1)")}<h1>${isF?ico('star',24):ico(f.icon,24)}<span>${isF?'מועדפים':E(f.name)}</span></h1>${isF?'':`<button class="ib" onclick="fform('${f.id}')">${ico('more',20,2.4)}</button>`}</div>
+  ${list.length?list.sort((a,b)=>b.ts-a.ts).map(rowH).join(''):'<div class="emp">אין כאן מתכונים עדיין.<br>שתף סרטון ואז לחץ על "הוסף מתכון".</div>'}
+  <button class="bar" onclick="paste()">${ico('plus',20,2)} הוסף מתכון</button>`;
+ }else if(V.t==='rec'){
+  const r=S.recipes.find(x=>x.id===V.id);if(!r){return go({t:'home'},1)}
+  const s=srcOf(r.u);
+  h=`<div class="top">${back(`go({t:'fold',id:'${r.f}'},1)`)}<h1><span>מתכון</span></h1><button class="ib st ${r.fav?'on':''}" onclick="fav('${r.id}')">${ico('star',20)}</button></div>
+  <span class="bd">${ico(s.i,15)} ${E(s.n)}</span>
+  <input value="${E(r.title)}" oninput="upd('${r.id}','title',this.value)" placeholder="שם המתכון">
+  <a class="btn" href="${E(r.u)}" target="_blank" rel="noopener">${ico('play',18,2)} פתח את הסרטון המקורי</a>
+  <label>תיקייה</label><select onchange="upd('${r.id}','f',this.value)">${S.folders.map(f=>`<option value="${f.id}" ${f.id===r.f?'selected':''}>${E(f.name)}</option>`).join('')}</select>
+  <label>מצרכים</label><textarea oninput="upd('${r.id}','ing',this.value)" placeholder="מצרך בכל שורה">${E(r.ing)}</textarea>
+  <label>הוראות הכנה</label><textarea oninput="upd('${r.id}','steps',this.value)" placeholder="שלבי ההכנה">${E(r.steps)}</textarea>
+  <label>הערות</label><textarea oninput="upd('${r.id}','notes',this.value)" placeholder="הערות אישיות">${E(r.notes)}</textarea>
+  <button class="btn r" id="dl" onclick="delR('${r.id}')">מחק מתכון</button>`;
+ }
+ A.className='';void A.offsetWidth;A.innerHTML=h;if(!keep)A.className='an';
+ if(V.t==='home')srch($('#q').value);
+}
+function upd(id,k,v){const r=S.recipes.find(x=>x.id===id);r[k]=v;save()}
+function srch(v){const R=$('#res'),H=$('#hm');if(!R)return;v=v.trim().toLowerCase();
+ if(!v){R.innerHTML='';H.style.display='';return}
+ H.style.display='none';const l=S.recipes.filter(r=>r.title.toLowerCase().includes(v));
+ R.innerHTML=l.length?l.map(rowH).join(''):'<div class="emp">לא נמצאו מתכונים</div>'}
+function delR(id){const b=$('#dl');if(b.dataset.s){S.recipes=S.recipes.filter(r=>r.id!==id);save();return go({t:'home'},1)}
+ b.dataset.s=1;b.textContent='לחץ שוב לאישור המחיקה';setTimeout(()=>{if(b){b.dataset.s='';b.textContent='מחק מתכון'}},3500)}
+
+function sheet(h){$('#sh').innerHTML='<div class="bk" onclick="cl()"></div><div class="pn">'+h+'</div>';requestAnimationFrame(()=>requestAnimationFrame(()=>$('#sh').classList.add('on')))}
+const cl=()=>$('#sh').classList.remove('on');
+
+async function paste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}openAdd(t)}
+function openAdd(t){
+ const u=((t||'').match(/https?:\/\/[^\s]+/)||[''])[0];
+ const df=(V.t==='fold'&&V.id!=='fav')?V.id:'f8';
+ sheet(`<h3>הוספת מתכון</h3>
+ <input id="au" value="${E(u)}" placeholder="הדבק כאן קישור לסרטון" inputmode="url" dir="ltr">
+ <button class="btn g" onclick="pb()">${ico('clip',18)} הדבק קישור מהלוח</button>
+ <input id="at" placeholder="שם המתכון (אפשר להשאיר ריק)">
+ <select id="af">${S.folders.map(f=>`<option value="${f.id}" ${f.id===df?'selected':''}>${E(f.name)}</option>`).join('')}</select>
+ <button class="btn" onclick="addR()">שמור</button>`)}
+function addR(){const u=($('#au').value.match(/https?:\/\/[^\s]+/)||[''])[0];
+ if(!u){$('#au').style.borderColor='var(--rd)';return}
+ const s=srcOf(u);let t=$('#at').value.trim();
+ if(!t)t=s.n+' · '+new Date().toLocaleDateString('he-IL');
+ S.recipes.push({id:uid(),f:$('#af').value,u,title:t,fav:false,notes:'',ing:'',steps:'',ts:Date.now()});
+ save();cl();render()}
+
+function fform(id){const f=id?fld(id):null;const cur=f?f.icon:'📁';
+ sheet(`<h3>${f?'עריכת תיקייה':'תיקייה חדשה'}</h3>
+ <div class="ems">${PICK.map(e=>`<span class="${e===cur?'on':''}" onclick="pk(this,'${e}')">${ico(e,22)}</span>`).join('')}</div>
+ <input type="hidden" id="fi" value="${E(cur)}">
+ <input id="fn" value="${f?E(f.name):''}" placeholder="שם התיקייה">
+ <button class="btn" onclick="sf('${id||''}')">שמור</button>
+ ${f?`<button class="btn r" id="df" onclick="df('${id}')">מחק תיקייה</button>`:''}`)}
+function pk(el,e){document.querySelectorAll('.ems span').forEach(x=>x.classList.remove('on'));el.classList.add('on');$('#fi').value=e}
+function sf(id){const n=$('#fn').value.trim(),i=$('#fi').value.trim()||'📁';if(!n){$('#fn').style.borderColor='var(--rd)';return}
+ if(id){const f=fld(id);f.name=n;f.icon=i}else S.folders.push({id:uid(),name:n,icon:i});
+ save();cl();render()}
+function df(id){const b=$('#df');if(!b.dataset.s){b.dataset.s=1;b.textContent=`יימחקו גם ${cnt(id)} מתכונים. לחץ שוב לאישור`;return}
+ S.recipes=S.recipes.filter(r=>r.f!==id);S.folders=S.folders.filter(f=>f.id!==id);save();cl();go({t:'home'},1)}
+async function pb(){try{const t=await navigator.clipboard.readText();const u=(t.match(/https?:\/\/[^\s]+/)||[''])[0];if(u)$('#au').value=u}catch(e){}}
+let lastU='';
+async function auto(){if(document.visibilityState!=='visible'||$('#sh').classList.contains('on'))return;let t='';try{t=await navigator.clipboard.readText()}catch(e){return}
+ const u=(t.match(/https?:\/\/[^\s]+/)||[''])[0];
+ if(u&&u!==lastU&&!S.recipes.some(r=>r.u===u)){lastU=u;openAdd(t)}}
+addEventListener('visibilitychange',auto);addEventListener('focus',auto);
+render();
+try{const P2=new URLSearchParams(location.search),pu=P2.get('u');if(pu){history.replaceState(null,'',location.pathname);lastU=pu;openAdd(pu)}else auto()}catch(e){auto()}
+</script>
+</body>
+</html>
